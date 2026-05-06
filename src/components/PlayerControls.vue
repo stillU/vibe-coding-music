@@ -33,10 +33,10 @@
           <line x1="19" y1="5" x2="19" y2="19" />
         </svg>
       </button>
-      <VolumeProximity :volume="volume" @volume-change="emit('volumeChange', $event)" />
     </div>
 
     <div class="controls-right">
+      <VolumeProximity :volume="volume" @volume-change="emit('volumeChange', $event)" />
       <button class="btn-icon" @click="emit('toggleFullscreen')" title="全屏">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 3 21 3 21 9" />
