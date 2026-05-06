@@ -30,7 +30,7 @@ let mainWindow: BrowserWindow | null = null
 
 function createWindow(): void {
   mainWindow = new BrowserWindow({
-    width: 420,
+    width: 460,
     height: 680,
     minWidth: 360,
     minHeight: 560,

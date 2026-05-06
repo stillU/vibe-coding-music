@@ -4,7 +4,10 @@
     @mouseenter="expanded = true"
     @mouseleave="expanded = false"
   >
-    <div class="volume-slider-container" :class="{ visible: expanded }">
+    <button class="btn-icon volume-icon" :class="{ active: expanded }">
+      {{ volumeIcon }}
+    </button>
+    <div class="volume-slider-wrap" :class="{ visible: expanded }">
       <input
         type="range"
         class="volume-slider"
@@ -14,9 +17,6 @@
         @input="onInput"
       />
     </div>
-    <button class="btn-icon volume-icon" :class="{ active: expanded }">
-      {{ volumeIcon }}
-    </button>
   </div>
 </template>
 
@@ -49,18 +49,27 @@ function onInput(event: Event): void {
 .volume-widget {
   display: flex;
   align-items: center;
-  gap: 0;
   position: relative;
 }
 
-.volume-slider-container {
+.volume-icon {
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.volume-slider-wrap {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
   width: 0;
   overflow: hidden;
   opacity: 0;
   transition: width 150ms ease-out, opacity 100ms ease-out;
+  padding-left: 4px;
 }
 
-.volume-slider-container.visible {
+.volume-slider-wrap.visible {
   width: 108px;
   opacity: 1;
 }
@@ -74,7 +83,6 @@ function onInput(event: Event): void {
   border-radius: 2px;
   outline: none;
   cursor: pointer;
-  margin-left: 8px;
 }
 
 .volume-slider::-webkit-slider-thumb {
