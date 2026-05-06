@@ -1,0 +1,72 @@
+<h2>方案 C+：双击切换专辑 / 歌词</h2>
+<p class="subtitle">底部控制栏保持简洁，双击中心区域在专辑和歌词之间切换</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">💿 专辑视图 — 双击切换到歌词</div>
+    <div class="mockup-body">
+      <div style="display:flex;flex-direction:column;min-height:320px;background:#0a0a16;border-radius:10px;overflow:hidden">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;cursor:pointer;position:relative" title="双击切换到歌词">
+          <div style="position:absolute;top:8px;right:12px;color:#444;font-size:10px">双击切换 ▸</div>
+          <div style="width:200px;height:200px;background:linear-gradient(135deg,#1e1e3a 0%,#2d1b69 100%);border-radius:16px;box-shadow:0 12px 40px rgba(80,60,180,0.25);display:flex;align-items:center;justify-content:center;font-size:64px;position:relative">
+            💿
+            <div style="position:absolute;width:48px;height:48px;background:rgba(0,0,0,0.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px">▶</div>
+          </div>
+          <div style="text-align:center">
+            <div style="color:#fff;font-size:18px;font-weight:600">Blinding Lights</div>
+            <div style="color:#999;font-size:13px">The Weeknd • After Hours</div>
+          </div>
+          <div style="width:280px">
+            <div style="width:280px;height:4px;background:#1a1a2e;border-radius:2px">
+              <div style="width:35%;height:100%;background:linear-gradient(90deg,#7c5ce7,#a18cd1);border-radius:2px"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:#555;font-size:10px;margin-top:4px"><span>1:24</span><span>3:48</span></div>
+          </div>
+        </div>
+        <div style="background:#111122;padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #1a1a2e">
+          <span style="color:#7c5ce7;font-size:13px;font-weight:500">📋</span>
+          <span style="font-size:22px;color:#ccc">⏮</span>
+          <span style="font-size:28px;color:#fff">▶</span>
+          <span style="font-size:22px;color:#ccc">⏭</span>
+          <span style="color:#666;font-size:16px;margin-left:8px">🔊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">🎤 歌词视图 — 双击切换回专辑</div>
+    <div class="mockup-body">
+      <div style="display:flex;flex-direction:column;min-height:320px;background:#0a0a16;border-radius:10px;overflow:hidden">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:24px;cursor:pointer;position:relative" title="双击切换回专辑">
+          <div style="position:absolute;top:8px;right:12px;color:#444;font-size:10px">双击切换 ▸</div>
+          <div style="color:#333;font-size:13px">I've been tryna call</div>
+          <div style="color:#444;font-size:13px">I've been on my own for long enough</div>
+          <div style="color:#666;font-size:14px;margin-bottom:2px">Maybe you can show me how to love</div>
+          <div style="color:#fff;font-size:22px;font-weight:700;background:linear-gradient(90deg,#7c5ce7 45%,#fff 45%,#fff 65%,#999 65%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:4px 0">I'm blinded by the lights</div>
+          <div style="color:#888;font-size:14px;margin-top:2px">No, I can't sleep until I feel your touch</div>
+          <div style="color:#555;font-size:13px">I said, ooh, I'm drowning in the night</div>
+          <div style="color:#444;font-size:13px">Oh, when I'm like this, you're the one I trust</div>
+          <div style="color:#333;font-size:12px">...</div>
+        </div>
+        <div style="background:#111122;padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px solid #1a1a2e">
+          <span style="color:#7c5ce7;font-size:13px;font-weight:500">📋</span>
+          <span style="font-size:22px;color:#ccc">⏮</span>
+          <span style="font-size:28px;color:#fff">▶</span>
+          <span style="font-size:22px;color:#ccc">⏭</span>
+          <span style="color:#666;font-size:16px;margin-left:8px">🔊</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:#111122;border-radius:10px;padding:16px;margin-top:20px">
+  <h3 style="margin-top:0">交互总结</h3>
+  <div style="display:flex;gap:20px;flex-wrap:wrap">
+    <div style="color:#ccc;font-size:13px">🖱️ <b>双击中心区域</b> → 切换专辑/歌词视图</div>
+    <div style="color:#ccc;font-size:13px">📋 <b>点击列表图标</b> → 侧边弹出/收起播放列表</div>
+    <div style="color:#ccc;font-size:13px">🔊 <b>点击音量图标</b> → 弹出音量滑块</div>
+    <div style="color:#ccc;font-size:13px">⌨️ <b>空格键</b> → 播放/暂停</div>
+  </div>
+</div>

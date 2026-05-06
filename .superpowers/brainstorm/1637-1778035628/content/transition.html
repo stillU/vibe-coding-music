@@ -1,0 +1,80 @@
+<h2>切歌动画：左右滑动转场</h2>
+<p class="subtitle">根据切换方向，内容区域产生推拉滑动效果</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">⏭ 下一首 → 从右滑入</div>
+    <div class="mockup-body">
+      <div style="background:#0f0c29;border-radius:10px;padding:20px;min-height:240px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+        <div style="text-align:center;position:relative">
+          <!-- 当前歌曲向左滑出 -->
+          <div style="width:100px;height:100px;background:rgba(255,255,255,0.06);border-radius:12px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555;position:relative">
+            当前
+            <div style="position:absolute;left:-80px;color:#666;font-size:28px;opacity:0.5">←</div>
+          </div>
+          <div style="color:#888;font-size:11px;margin-top:4px">Song A 滑出 ←</div>
+        </div>
+        <!-- 新歌曲从右侧滑入 -->
+        <div style="position:absolute;right:-60px;color:#a18cd1;font-size:18px;font-weight:600">Song B → 滑入</div>
+        <!-- 方向箭头 -->
+        <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#444;font-size:20px">⟵ 滑出 &nbsp;&nbsp; 滑入 ⟶</div>
+      </div>
+      <div style="text-align:center;color:#666;font-size:11px;margin-top:8px">旧封面渐隐向左移出，新封面从右侧加速滑入</div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">⏮ 上一首 → 从左滑入</div>
+    <div class="mockup-body">
+      <div style="background:#0f0c29;border-radius:10px;padding:20px;min-height:240px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+        <!-- 新歌曲从左侧滑入 -->
+        <div style="position:absolute;left:-60px;color:#a18cd1;font-size:18px;font-weight:600">← 滑入 Song A</div>
+        <div style="text-align:center;position:relative">
+          <div style="width:100px;height:100px;background:rgba(255,255,255,0.06);border-radius:12px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555;position:relative">
+            当前
+            <div style="position:absolute;right:-80px;color:#666;font-size:28px;opacity:0.5">→</div>
+          </div>
+          <div style="color:#888;font-size:11px;margin-top:4px">→ Song B 滑出</div>
+        </div>
+        <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#444;font-size:20px">滑入 ⟶ &nbsp;&nbsp; ⟵ 滑出</div>
+      </div>
+      <div style="text-align:center;color:#666;font-size:11px;margin-top:8px">旧封面渐隐向右移出，新封面从左侧加速滑入</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>动画参数</h3>
+  <div class="mockup">
+    <div class="mockup-body">
+      <div style="display:flex;flex-direction:column;gap:8px;color:#ccc;font-size:13px">
+        <div>⏱️ <b>时长</b>：300ms ease-out（加速滑入，减速停止）</div>
+        <div>📏 <b>位移</b>：封面/内容平移 80-100px 后归位</div>
+        <div>🌫️ <b>透明度</b>：旧内容 1 → 0，新内容 0 → 1，同步进行</div>
+        <div>🔄 <b>适用范围</b>：专辑视图和歌词视图均适用</div>
+        <div>🎯 <b>触发</b>：上一首/下一首按钮、快捷键、播放列表点击</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:16px">
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>实现方式</h4>
+      <ul>
+        <li>Vue &lt;Transition&gt; 组件 + CSS transform</li>
+        <li>根据切歌方向动态设置动画 class（slide-left / slide-right）</li>
+        <li>使用 :key 绑定 track.id 触发过渡</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>注意事项</h4>
+      <ul>
+        <li>快速连切时需中断上一个动画（animation.skip）</li>
+        <li>歌词视图同时切换歌词内容</li>
+        <li>首次加载不触发动画</li>
+      </ul>
+    </div>
+  </div>
+</div>

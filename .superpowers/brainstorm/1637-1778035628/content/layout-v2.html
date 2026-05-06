@@ -1,0 +1,61 @@
+<h2>方案 C+ ：专辑 / 歌词双视图切换</h2>
+<p class="subtitle">中心主区域在「专辑视图」和「歌词视图」之间切换，底部控件始终固定</p>
+
+<div class="split">
+  <div class="mockup">
+    <div class="mockup-header">🎵 专辑视图</div>
+    <div class="mockup-body">
+      <div style="display:flex;flex-direction:column;min-height:300px;background:#0f0f1a;border-radius:8px;overflow:hidden">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px">
+          <div style="width:180px;height:180px;background:linear-gradient(135deg,#a18cd1,#fbc2eb);border-radius:12px;box-shadow:0 8px 32px rgba(161,140,209,0.3);display:flex;align-items:center;justify-content:center;font-size:48px">💿</div>
+          <div style="text-align:center">
+            <div style="color:#fff;font-size:16px;font-weight:600">Song Title</div>
+            <div style="color:#888;font-size:13px">Artist Name • Album Name</div>
+          </div>
+          <div style="width:240px;height:4px;background:#222;border-radius:2px;position:relative">
+            <div style="width:40%;height:100%;background:#a18cd1;border-radius:2px"></div>
+          </div>
+          <div style="color:#666;font-size:11px">1:24 / 3:48</div>
+        </div>
+        <div style="background:#16213e;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="color:#a18cd1;font-size:12px;cursor:pointer">📋 列表</span>
+          <span style="font-size:18px;color:#888">⏮</span>
+          <span style="font-size:24px;color:#fff">▶</span>
+          <span style="font-size:18px;color:#888">⏭</span>
+          <span style="color:#a18cd1;font-size:12px;cursor:pointer">🎤 歌词</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-header">🎤 歌词视图（切换到）</div>
+    <div class="mockup-body">
+      <div style="display:flex;flex-direction:column;min-height:300px;background:#0f0f1a;border-radius:8px;overflow:hidden">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:20px">
+          <div style="color:#444;font-size:12px;transition:all 0.3s">第一句歌词...</div>
+          <div style="color:#666;font-size:12px">第二句歌词...</div>
+          <div style="color:#fff;font-size:18px;font-weight:bold;background:linear-gradient(90deg,#a18cd1 40%,#fff 40%,#fff 60%,#666 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent">✨ 当前唱到的这一句 ✨</div>
+          <div style="color:#666;font-size:12px">下一句歌词...</div>
+          <div style="color:#444;font-size:12px">再下一句...</div>
+          <div style="color:#333;font-size:11px">...</div>
+        </div>
+        <div style="background:#16213e;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="color:#a18cd1;font-size:12px;cursor:pointer">📋 列表</span>
+          <span style="font-size:18px;color:#888">⏮</span>
+          <span style="font-size:24px;color:#fff">▶</span>
+          <span style="font-size:18px;color:#888">⏭</span>
+          <span style="color:#a18cd1;font-size:12px;cursor:pointer">💿 专辑</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px">
+  <h3>交互逻辑</h3>
+  <div style="display:flex;gap:12px;align-items:center;color:#ccc;font-size:13px">
+    <span style="background:#16213e;padding:4px 10px;border-radius:4px">📋 列表</span> 打开/关闭播放列表面板 &nbsp;&nbsp;
+    <span style="background:#16213e;padding:4px 10px;border-radius:4px">🎤/💿</span> 切换专辑视图 ↔ 歌词视图
+  </div>
+</div>
