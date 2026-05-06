@@ -4,21 +4,19 @@
     @mouseenter="expanded = true"
     @mouseleave="expanded = false"
   >
+    <div class="volume-slider-container" :class="{ visible: expanded }">
+      <input
+        type="range"
+        class="volume-slider"
+        min="0"
+        max="100"
+        :value="Math.round(volume * 100)"
+        @input="onInput"
+      />
+    </div>
     <button class="btn-icon volume-icon" :class="{ active: expanded }">
       {{ volumeIcon }}
     </button>
-    <Transition name="slider-expand">
-      <div v-if="expanded" class="volume-slider-container">
-        <input
-          type="range"
-          class="volume-slider"
-          min="0"
-          max="100"
-          :value="Math.round(volume * 100)"
-          @input="onInput"
-        />
-      </div>
-    </Transition>
   </div>
 </template>
 
@@ -56,8 +54,15 @@ function onInput(event: Event): void {
 }
 
 .volume-slider-container {
+  width: 0;
   overflow: hidden;
-  padding: 0 4px;
+  opacity: 0;
+  transition: width 150ms ease-out, opacity 100ms ease-out;
+}
+
+.volume-slider-container.visible {
+  width: 108px;
+  opacity: 1;
 }
 
 .volume-slider {
@@ -69,6 +74,7 @@ function onInput(event: Event): void {
   border-radius: 2px;
   outline: none;
   cursor: pointer;
+  margin-left: 8px;
 }
 
 .volume-slider::-webkit-slider-thumb {
@@ -78,25 +84,5 @@ function onInput(event: Event): void {
   border-radius: 50%;
   background: var(--accent);
   cursor: pointer;
-}
-
-.slider-expand-enter-active {
-  transition: width 200ms ease-out, opacity 200ms ease-out;
-}
-
-.slider-expand-leave-active {
-  transition: width 200ms ease-in 200ms, opacity 200ms ease-in 200ms;
-}
-
-.slider-expand-enter-from,
-.slider-expand-leave-to {
-  width: 0;
-  opacity: 0;
-}
-
-.slider-expand-enter-to,
-.slider-expand-leave-from {
-  width: 108px;
-  opacity: 1;
 }
 </style>

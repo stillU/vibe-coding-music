@@ -6,6 +6,7 @@
 
     <div class="controls-center">
       <button class="btn-icon" @click="emit('prev')" title="上一首">⏮</button>
+      <VolumeProximity :volume="volume" @volume-change="emit('volumeChange', $event)" />
       <button class="btn-icon btn-play" @click="emit('togglePlay')" :title="isPlaying ? '暂停' : '播放'">
         {{ isPlaying ? '⏸' : '▶' }}
       </button>
@@ -13,7 +14,6 @@
     </div>
 
     <div class="controls-right">
-      <VolumeProximity :volume="volume" @volume-change="emit('volumeChange', $event)" />
       <button class="btn-icon" @click="emit('toggleFullscreen')" title="全屏">
         ⛶
       </button>
