@@ -59,19 +59,20 @@ function onInput(event: Event): void {
 
 .volume-slider-wrap {
   position: absolute;
-  left: 100%;
+  right: 100%;
   top: 50%;
   transform: translateY(-50%);
   width: 0;
   overflow: hidden;
   opacity: 0;
   transition: width 150ms ease-out, opacity 100ms ease-out;
-  padding-left: 4px;
+  max-width: calc(100vw - 300px);
 }
 
 .volume-slider-wrap.visible {
-  width: 108px;
+  width: 100px;
   opacity: 1;
+  padding-right: 8px;
 }
 
 .volume-slider {
