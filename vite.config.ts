@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import path from 'node:path'
 import electron from 'vite-plugin-electron/simple'
 import vue from '@vitejs/plugin-vue'
@@ -26,7 +26,6 @@ export default defineConfig({
         : {},
     }),
   ],
-  // @ts-ignore
   test: {
     environment: 'happy-dom',
   },
