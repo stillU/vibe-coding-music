@@ -27,3 +27,5 @@ dist-ssr
 .superpowers/
 .worktrees/
 out/
+dist-electron/
+release/
