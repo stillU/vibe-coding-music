@@ -10,21 +10,31 @@ export const usePlayerStore = defineStore('player', () => {
   const currentTime = ref(0)
   const volume = ref(0.7)
 
+  const audioDuration = ref(0)
+
   const engine = new AudioEngine()
 
   engine.onTimeUpdate(() => {
     currentTime.value = engine.currentTime
   })
 
+  engine.onDurationChange((d) => {
+    audioDuration.value = d
+  })
+
   engine.onEnded(() => {
     next()
   })
 
-  function play(track: Track): void {
+  async function play(track: Track): Promise<void> {
     currentTrack.value = track
     engine.load(track.filePath)
-    engine.play()
-    isPlaying.value = true
+    try {
+      await engine.play()
+      isPlaying.value = true
+    } catch {
+      isPlaying.value = false
+    }
   }
 
   function pause(): void {
@@ -32,25 +42,29 @@ export const usePlayerStore = defineStore('player', () => {
     isPlaying.value = false
   }
 
-  function resume(): void {
-    engine.play()
-    isPlaying.value = true
+  async function resume(): Promise<void> {
+    try {
+      await engine.play()
+      isPlaying.value = true
+    } catch {
+      isPlaying.value = false
+    }
   }
 
-  function next(): void {
+  async function next(): Promise<void> {
     const playlist = usePlaylistStore()
     if (playlist.tracks.length === 0) return
     const idx = playlist.tracks.findIndex(t => t.id === currentTrack.value?.id)
     const nextIdx = (idx + 1) % playlist.tracks.length
-    play(playlist.tracks[nextIdx])
+    await play(playlist.tracks[nextIdx])
   }
 
-  function prev(): void {
+  async function prev(): Promise<void> {
     const playlist = usePlaylistStore()
     if (playlist.tracks.length === 0) return
     const idx = playlist.tracks.findIndex(t => t.id === currentTrack.value?.id)
     const prevIdx = (idx - 1 + playlist.tracks.length) % playlist.tracks.length
-    play(playlist.tracks[prevIdx])
+    await play(playlist.tracks[prevIdx])
   }
 
   function seek(time: number): void {
@@ -64,13 +78,15 @@ export const usePlayerStore = defineStore('player', () => {
     engine.setVolume(clamped)
   }
 
-  function playTrackById(id: string): void {
+  async function playTrackById(id: string): Promise<void> {
     const playlist = usePlaylistStore()
     const track = playlist.tracks.find(t => t.id === id)
-    if (track) play(track)
+    if (track) await play(track)
   }
 
-  const duration = computed(() => currentTrack.value?.duration ?? 0)
+  const duration = computed(() =>
+    audioDuration.value > 0 ? audioDuration.value : (currentTrack.value?.duration ?? 0)
+  )
 
   return {
     currentTrack, isPlaying, currentTime, volume, duration,

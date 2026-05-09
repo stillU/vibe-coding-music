@@ -19,8 +19,13 @@ export type SlideDirection = 'left' | 'right' | null
 
 export interface ElectronAPI {
   scanFolder: () => Promise<Track[]>
+  scanFolderPath: (path: string) => Promise<Track[]>
   readLyrics: (musicFilePath: string) => Promise<string | null>
   getCoverData: (filePath: string) => Promise<string | null>
+  setFullscreen: (val: boolean) => Promise<void>
+  minimizeWindow: () => Promise<void>
+  closeWindow: () => Promise<void>
+  onFullscreenChanged: (callback: (isFullscreen: boolean) => void) => void
 }
 
 declare global {

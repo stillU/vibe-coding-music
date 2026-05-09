@@ -15,7 +15,7 @@ import type { LyricLine } from '../types'
  *   3 — optional third numeric part (seconds in hh:mm:ss format)        (may be undefined)
  *   4 — optional centiseconds/milliseconds fraction                      (may be undefined)
  */
-const TAG_REGEX = /\[(\d{2,}):(\d{2})(?::(\d{2}))?(?:\.(\d{2,3}))?\]/
+const TAG_REGEX = /\[(\d+):(\d{2})(?::(\d{2}))?(?:\.(\d{2,3}))?\]/
 
 export function parseLRC(content: string): LyricLine[] {
   const lines: LyricLine[] = []

@@ -5,9 +5,6 @@
         v-if="viewMode === 'album'"
         :key="'album-' + (currentTrack?.id ?? 'empty')"
         :track="currentTrack"
-        :currentTime="currentTime"
-        :duration="duration"
-        @seek="onSeek"
       />
       <LyricsView
         v-else
@@ -34,7 +31,6 @@ const lyrics = useLyricsStore()
 const viewMode = computed(() => ui.viewMode)
 const currentTrack = computed(() => player.currentTrack)
 const currentTime = computed(() => player.currentTime)
-const duration = computed(() => player.duration)
 
 const transitionName = ref('slide-left')
 const firstLoad = ref(true)
@@ -55,16 +51,11 @@ watch(currentTime, (t) => {
   lyrics.updateActiveIndex(t)
 })
 
-function onDoubleClick(): void {
+function onDoubleClick(event: MouseEvent): void {
+  ui.toggleView()
   if (ui.isFullscreen) {
-    ui.setFullscreen(false)
-  } else {
-    ui.toggleView()
+    event.stopPropagation()
   }
-}
-
-function onSeek(percent: number): void {
-  player.seek(percent * player.duration)
 }
 </script>
 
@@ -73,6 +64,7 @@ function onSeek(percent: number): void {
   flex: 1;
   overflow: hidden;
   position: relative;
+  -webkit-app-region: no-drag;
 }
 
 .slide-left-enter-active,

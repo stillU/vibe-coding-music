@@ -2,7 +2,9 @@ export class AudioEngine {
   private audio: HTMLAudioElement
   private _isPlaying = false
   private _volume = 0.7
+  private _duration = 0
   private timeUpdateHandler: (() => void) | null = null
+  private durationChangeHandler: ((d: number) => void) | null = null
 
   constructor() {
     this.audio = new Audio()
@@ -10,6 +12,14 @@ export class AudioEngine {
     this.audio.addEventListener('play', () => { this._isPlaying = true })
     this.audio.addEventListener('pause', () => { this._isPlaying = false })
     this.audio.addEventListener('ended', () => { this._isPlaying = false })
+    this.audio.addEventListener('loadedmetadata', () => {
+      this._duration = this.audio.duration || 0
+      this.durationChangeHandler?.(this._duration)
+    })
+    this.audio.addEventListener('durationchange', () => {
+      this._duration = this.audio.duration || 0
+      this.durationChangeHandler?.(this._duration)
+    })
   }
 
   get isPlaying(): boolean {
@@ -21,7 +31,7 @@ export class AudioEngine {
   }
 
   get duration(): number {
-    return this.audio.duration || 0
+    return this._duration
   }
 
   get volume(): number {
@@ -33,14 +43,17 @@ export class AudioEngine {
     this.audio.load()
   }
 
-  play(): void {
-    this.audio.play().catch(() => {})
-    this._isPlaying = true
+  async play(): Promise<void> {
+    try {
+      await this.audio.play()
+    } catch (err) {
+      console.error('Audio playback failed:', err)
+      throw err
+    }
   }
 
   pause(): void {
     this.audio.pause()
-    this._isPlaying = false
   }
 
   seek(time: number): void {
@@ -59,6 +72,10 @@ export class AudioEngine {
 
   onEnded(handler: () => void): void {
     this.audio.addEventListener('ended', handler)
+  }
+
+  onDurationChange(handler: (d: number) => void): void {
+    this.durationChangeHandler = handler
   }
 
   getAudioElement(): HTMLAudioElement {

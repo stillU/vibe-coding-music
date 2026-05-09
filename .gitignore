@@ -26,6 +26,7 @@ dist-ssr
 # Project-specific
 .superpowers/
 .worktrees/
+.claude/
 out/
 dist-electron/
 release/

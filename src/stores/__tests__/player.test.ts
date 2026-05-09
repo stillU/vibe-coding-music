@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { usePlayerStore } from '../player'
 import { usePlaylistStore } from '../playlist'
@@ -16,9 +16,20 @@ const mockTrack2: Track = {
 
 describe('usePlayerStore', () => {
   beforeEach(() => {
+    vi.spyOn(HTMLAudioElement.prototype, 'play').mockImplementation(function (this: HTMLAudioElement) {
+      this.dispatchEvent(new Event('play'))
+      return Promise.resolve()
+    })
+    vi.spyOn(HTMLAudioElement.prototype, 'pause').mockImplementation(function (this: HTMLAudioElement) {
+      this.dispatchEvent(new Event('pause'))
+    })
     setActivePinia(createPinia())
     const playlist = usePlaylistStore()
     playlist.tracks = [mockTrack, mockTrack2]
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
   })
 
   it('initial state has no track, not playing', () => {
@@ -28,33 +39,33 @@ describe('usePlayerStore', () => {
     expect(store.currentTime).toBe(0)
   })
 
-  it('play(track) sets current track and isPlaying', () => {
+  it('play(track) sets current track and isPlaying', async () => {
     const store = usePlayerStore()
-    store.play(mockTrack)
+    await store.play(mockTrack)
     expect(store.currentTrack).toEqual(mockTrack)
     expect(store.isPlaying).toBe(true)
   })
 
-  it('pause() and resume() toggle isPlaying', () => {
+  it('pause() and resume() toggle isPlaying', async () => {
     const store = usePlayerStore()
-    store.play(mockTrack)
+    await store.play(mockTrack)
     store.pause()
     expect(store.isPlaying).toBe(false)
-    store.resume()
+    await store.resume()
     expect(store.isPlaying).toBe(true)
   })
 
-  it('next() advances to next track', () => {
+  it('next() advances to next track', async () => {
     const store = usePlayerStore()
-    store.play(mockTrack)
-    store.next()
+    await store.play(mockTrack)
+    await store.next()
     expect(store.currentTrack?.id).toBe('2')
   })
 
-  it('prev() goes to previous track', () => {
+  it('prev() goes to previous track', async () => {
     const store = usePlayerStore()
-    store.play(mockTrack2)
-    store.prev()
+    await store.play(mockTrack2)
+    await store.prev()
     expect(store.currentTrack?.id).toBe('1')
   })
 
@@ -70,9 +81,9 @@ describe('usePlayerStore', () => {
     expect(store.volume).toBe(0.8)
   })
 
-  it('playTrackById() plays track from playlist by id', () => {
+  it('playTrackById() plays track from playlist by id', async () => {
     const store = usePlayerStore()
-    store.playTrackById('2')
+    await store.playTrackById('2')
     expect(store.currentTrack?.id).toBe('2')
     expect(store.isPlaying).toBe(true)
   })

@@ -1,15 +1,23 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { AudioEngine } from '../audio-engine'
 
 describe('AudioEngine', () => {
   let engine: AudioEngine
 
   beforeEach(() => {
+    vi.spyOn(HTMLAudioElement.prototype, 'play').mockImplementation(function (this: HTMLAudioElement) {
+      this.dispatchEvent(new Event('play'))
+      return Promise.resolve()
+    })
+    vi.spyOn(HTMLAudioElement.prototype, 'pause').mockImplementation(function (this: HTMLAudioElement) {
+      this.dispatchEvent(new Event('pause'))
+    })
     engine = new AudioEngine()
   })
 
   afterEach(() => {
     engine.destroy()
+    vi.restoreAllMocks()
   })
 
   it('initial state is idle', () => {
@@ -23,9 +31,13 @@ describe('AudioEngine', () => {
     expect(audio).toBeInstanceOf(HTMLAudioElement)
   })
 
-  it('play() and pause() toggle isPlaying', () => {
-    engine.play()
+  it('play() starts playback', async () => {
+    await engine.play()
     expect(engine.isPlaying).toBe(true)
+  })
+
+  it('pause() stops playback', async () => {
+    await engine.play()
     engine.pause()
     expect(engine.isPlaying).toBe(false)
   })

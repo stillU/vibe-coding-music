@@ -1,4 +1,7 @@
 <template>
+  <Transition name="backdrop-fade">
+    <div v-if="isOpen" class="playlist-backdrop" @click="emit('close')"></div>
+  </Transition>
   <Transition name="panel-slide">
     <div v-if="isOpen" class="playlist-panel glass-panel">
       <div class="panel-header">
@@ -8,7 +11,7 @@
       <div class="panel-body">
         <div v-if="isEmpty" class="empty-state">
           <p>播放列表为空</p>
-          <span>请先导入音乐文件夹</span>
+          <span>请点击下方按钮导入音乐文件夹</span>
         </div>
         <div
           v-for="track in tracks"
@@ -23,6 +26,11 @@
           </div>
           <div class="track-item-duration">{{ formatTime(track.duration) }}</div>
         </div>
+      </div>
+      <div class="panel-footer">
+        <button class="import-btn" @click="emit('importFolder')">
+          导入音乐文件夹
+        </button>
       </div>
     </div>
   </Transition>
@@ -41,13 +49,18 @@ defineProps<{
   isOpen: boolean
 }>()
 
+const emit = defineEmits<{
+  (e: 'importFolder'): void
+  (e: 'close'): void
+}>()
+
 const tracks = computed(() => playlist.tracks)
 const trackCount = computed(() => playlist.trackCount)
 const isEmpty = computed(() => playlist.isEmpty)
 const currentId = computed(() => player.currentTrack?.id ?? null)
 
-function playTrack(track: Track): void {
-  player.play(track)
+async function playTrack(track: Track): Promise<void> {
+  await player.play(track)
 }
 
 function formatTime(seconds: number): string {
@@ -121,11 +134,11 @@ function formatTime(seconds: number): string {
 }
 
 .track-item:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--btn-hover-bg);
 }
 
 .track-item.active {
-  background: rgba(161, 140, 209, 0.15);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .track-item.active .track-item-title {
@@ -148,6 +161,24 @@ function formatTime(seconds: number): string {
   color: var(--text-tertiary);
 }
 
+.playlist-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 99;
+  -webkit-app-region: no-drag;
+}
+
+.backdrop-fade-enter-active,
+.backdrop-fade-leave-active {
+  transition: opacity 300ms ease-out;
+}
+
+.backdrop-fade-enter-from,
+.backdrop-fade-leave-to {
+  opacity: 0;
+}
+
 .panel-slide-enter-active,
 .panel-slide-leave-active {
   transition: transform 300ms ease-out;
@@ -156,5 +187,30 @@ function formatTime(seconds: number): string {
 .panel-slide-enter-from,
 .panel-slide-leave-to {
   transform: translateX(100%);
+}
+
+.panel-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.import-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background: var(--btn-play-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  font-family: var(--font-family);
+  -webkit-app-region: no-drag;
+}
+
+.import-btn:hover {
+  background: var(--btn-play-hover-bg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 </style>
